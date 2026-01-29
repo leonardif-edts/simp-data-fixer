@@ -1,0 +1,14 @@
+#!/bin/bash
+
+FOLDER=$1
+FILENAME=$2
+RAW_HEADER_CNT=$3
+SKIP_ROW_HEADER=$4
+REMOVE_COL_IDX=$5
+HEADER_CNT=$6
+
+echo "--- START PROCESS: '$FILENAME' ---"
+python cleaner.py $FOLDER $FILENAME $RAW_HEADER_CNT $SKIP_ROW_HEADER \
+    && python trimmer.py $FOLDER $FILENAME $REMOVE_COL_IDX $HEADER_CNT \
+    && python validate.py $FOLDER $FILENAME $HEADER_CNT
+echo "--- FINISH ---"
